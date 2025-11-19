@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Lotus Mind — Home{% endblock %}
+
+{% block extra_css %}
+    .help-line { 
+        text-align:center; 
+        margin:16px auto; 
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--help-line);
+        overflow: hidden;
+        white-space: nowrap;
+        animation: slideIn 15s linear infinite;
+    }
+    
+    @keyframes slideIn {
+        0% { transform: translateX(100%); }
+        100% { transform: translateX(-100%); }
+    }
+
+    .quick-access {
+        max-width:980px;
+        margin:24px auto;
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+        gap:16px;
+        padding:0 20px;
+    }
+
+    .quick-card {
+        background:white;
+        border-radius:12px;
+        padding:20px;
+        text-align:center;
+        cursor:pointer;
+        box-shadow:0 4px 10px rgba(0,0,0,0.08);
+        transition:0.3s;
+    }
+    .quick-card:hover { transform:translateY(-5px); }
+
+    .quick-icon {
+        width:60px; height:60px;
+        border-radius:50%;
+        background:#f2c7c1;
+        display:flex; justify-content:center; align-items:center;
+        font-size:24px;
+        margin: 0 auto 15px;
+    }
+
+    .info-grid {
+        max-width:980px;
+        margin:18px auto;
+        display:grid;
+        grid-template-columns:1fr 1fr;
+        gap: 20px;
+    }
+
+    .panel { 
+        padding:28px 22px; 
+        min-height:230px; 
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .left { background:var(--left-panel); }
+    .right { background:var(--right-panel); }
+    
+    .panel h3 {
+        font-family: Montserrat;
+        font-size: 1.8rem;
+        margin-top: 0;
+        margin-bottom: 15px;
+        color: var(--title-color);
+    }
+    
+    .panel p {
+        line-height: 1.6;
+        font-size: 1.1rem;
+    }
+
+    .objectives {
+        max-width:980px;
+        margin:18px auto;
+        background:var(--objectives-bg);
+        padding:24px;
+        display:flex;
+        gap:18px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    
+    .objectives h4 {
+        font-family: Montserrat;
+        font-size: 1.8rem;
+        margin-top: 0;
+        margin-bottom: 15px;
+        color: var(--title-color);
+    }
+    
+    .objectives ul {
+        padding-left: 20px;
+    }
+    
+    .objectives li {
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+        line-height: 1.5;
+    }
+
+    .image-wrapper {
+        display: flex;
+        justify-content: center;
+        margin: 20px 0;
+    }
+
+    .lotus-poster {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 14px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    @media (max-width: 768px) {
+        .info-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .help-line {
+            font-size: 1rem;
+        }
+    }
+{% endblock %}
+
+{% block content %}
+    <!-- HELP LINE -->
+    <p class="help-line">🙋 It's okay to ask for help! ☎️ You are not alone 🤝</p>
+
+    <!-- Image Section -->
+    <div class="container" style="max-width: 980px; margin: 0 auto; padding: 0 20px;">
+        <div class="image-wrapper">
+            <!-- Replace with your actual poster image -->
+            <div style="width:100%; max-width:500px; height:300px; background:linear-gradient(135deg, var(--primary), var(--secondary)); border-radius:14px; display:flex; align-items:center; justify-content:center; color:white; font-size:1.5rem; font-weight:bold;">
+                Lotus Mind Poster
+            </div>
+        </div>
+    </div>
+
+    <!-- INFO PANELS -->
+    <div class="info-grid">
+        <div class="panel left">
+            <h3>Helping You Thrive in College</h3>
+            <p>Lotus Mind is a mental wellness platform designed to support college students through the challenges of academic life and personal growth. Our goal is to make mental health resources accessible, easy to use, and tailored to your needs all in one place.</p>
+        </div>
+
+        <div class="panel right">
+            <h3>Aim</h3>
+            <p>To develop a web and mobile platform that supports college students' mental health and well-being by providing access to counseling, self-assessment tools/resources, and peer support in a private and inclusive environment.</p>
+        </div>
+    </div>
+
+    <!-- OBJECTIVES -->
+    <section class="objectives">
+        <div>
+            <h4>Objectives</h4>
+            <ul>
+                <li>Enable students to book counseling appointments anonymously.</li>
+                <li>Provide mood tracking and self-assessment tools for emotional awareness.</li>
+                <li>Offer a resource library with articles, videos, and motivational content.</li>
+                <li>Facilitate peer support through moderated community groups.</li>
+                <li>Provide emergency contact access and anonymous sharing of concerns.</li>
+            </ul>
+        </div>
+    </section>
+{% endblock %}

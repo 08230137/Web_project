@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us - Lotus Mind{% endblock %}
+
+{% block extra_css %}
+.about-content {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 40px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+.about-section {
+    margin-bottom: 30px;
+}
+
+.about-section h2 {
+    color: var(--primary);
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.about-section p {
+    line-height: 1.6;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+{% endblock %}
+
+{% block content %}
+<div class="about-content">
+    <h1>About Lotus Mind</h1>
+    
+    <div class="about-section">
+        <h2>Our Mission</h2>
+        <p>Lotus Mind is dedicated to supporting the mental health and well-being of college students through accessible, innovative digital solutions.</p>
+    </div>
+
+    <div class="about-section">
+        <h2>What We Offer</h2>
+        <p>We provide a comprehensive platform featuring mood tracking, mental health resources, counseling support, and community features designed specifically for the unique challenges faced by students.</p>
+    </div>
+
+    <div class="about-section">
+        <h2>Our Team</h2>
+        <p>Founded by students and mental health professionals, our team understands the importance of accessible mental health support in academic environments.</p>
+    </div>
+
+    <div class="about-section">
+        <h2>Contact Information</h2>
+        <p>For more information about Lotus Mind, please visit our <a href="{% url 'contact' %}" style="color: var(--primary);">Contact page</a> or reach out to us directly.</p>
+    </div>
+</div>
+{% endblock %}
